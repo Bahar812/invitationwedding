@@ -59,28 +59,7 @@ export function Float({ children, amp = 10, dur = 5, delay = 0, rotate = 0, clas
   );
 }
 
-// Sudut berhias bunga & daun (atas / bawah)
-export function CornerFlora({ position = 'top' }) {
-  const top = position === 'top';
-  return (
-    <div className={`corner ${top ? 'corner-top' : 'corner-bottom'}`} aria-hidden>
-      <motion.div className="corner-l" initial={{ opacity: 0, x: -40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 1.2 }}>
-        <Float amp={6} dur={6} rotate={2}>
-          <Monstera className="c-monstera" style={{ transform: top ? 'rotate(160deg)' : 'rotate(-10deg)' }} />
-          <Flower className="c-flower" />
-          <Branch className="c-branch" tone="dark" />
-        </Float>
-      </motion.div>
-      <motion.div className="corner-r" initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 1.2 }}>
-        <Float amp={6} dur={7} rotate={2} delay={0.6}>
-          <Monstera className="c-monstera" flip style={{ transform: top ? 'rotate(-160deg)' : 'rotate(10deg)' }} />
-          <Flower className="c-flower" />
-          <Branch className="c-branch" flip tone="dark" />
-        </Float>
-      </motion.div>
-    </div>
-  );
-}
+export { CornerFlora } from './Flora.jsx';
 
 // Foto lengkung (pill) dengan bunga
 export function ArchPhoto({ src, alt, flora = true, flip = false, zoom = 1, focus = '50% 50%' }) {

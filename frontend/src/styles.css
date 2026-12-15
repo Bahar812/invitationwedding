@@ -53,19 +53,34 @@ img { display: block; max-width: 100%; }
 .btn.ghost { background: transparent; color: var(--navy); box-shadow: none; border: 1px solid var(--navy); margin-top: 14px; }
 .btn:disabled { opacity: .5; cursor: not-allowed; }
 
-/* Cover */
-.cover {
-  position: fixed; inset: 0; z-index: 50; max-width: 480px; margin: 0 auto;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
-  padding: 24px; text-align: center; overflow: hidden;
-  background: radial-gradient(ellipse at 70% 80%, rgba(236,190,160,.45), transparent 55%), var(--cream);
+/* Cover (gerbang pembuka) */
+.gate {
+  position: fixed; inset: 0; z-index: 50; max-width: 480px; margin: 0 auto; overflow: hidden; cursor: pointer;
+  background: radial-gradient(ellipse at 50% 45%, #24365a 0%, #16233d 55%, #0e1522 100%);
+  color: #f1ebdd; text-align: center;
 }
-.cv-deco { position: absolute; width: 110px; }
-.cv-tl { top: -10px; left: -14px; } .cv-tr { top: -10px; right: -14px; }
-.cv-bl { bottom: 20px; left: -20px; width: 90px; } .cv-br { bottom: 20px; right: -20px; width: 90px; }
-.cover-arch { width: 200px; height: 270px; }
-.guest-box { display: flex; flex-direction: column; gap: 8px; align-items: center; font-size: .85rem; }
-.guest-box strong { font-size: 1.2rem; color: var(--navy); }
+.gate-frame { position: absolute; border: 1px solid rgba(241,235,221,.35); border-radius: 4px; pointer-events: none; z-index: 2; }
+.gate-frame.f1 { inset: 14px; }
+.gate-frame.f2 { inset: 20px; border-color: rgba(241,235,221,.18); border-radius: 2px; }
+.g-willow { position: absolute; top: -34px; width: 38%; max-width: 180px; z-index: 1; pointer-events: none; }
+.gw1 { left: -8%; } .gw2 { left: 22%; top: -60px; width: 32%; } .gw3 { right: 18%; top: -50px; width: 32%; } .gw4 { right: -8%; }
+.gate-content { position: relative; z-index: 3; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 48px 30px 150px; gap: 0; }
+.gate-eyebrow { font-family: 'Cinzel', serif; font-size: .62rem; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 14px; }
+.gate-arch { width: 58%; max-width: 235px; aspect-ratio: 262/347; border-radius: 999px; overflow: hidden; border: 1px solid rgba(241,235,221,.5); padding: 7px; }
+.gate-arch img { width: 100%; height: 100%; object-fit: cover; border-radius: 999px; }
+.gate-names { display: flex; flex-direction: column; align-items: center; margin-top: 16px; line-height: 1; }
+.gn { font-family: 'Italiana', serif; font-size: 2.5rem; text-transform: uppercase; letter-spacing: 1px; }
+.amp { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.7rem; color: #c9d3de; margin: 2px 0; }
+.gate-with { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: .85rem; color: #c9d3de; margin-top: 8px; opacity: .9; }
+.gate-to { font-family: 'EB Garamond', 'Cormorant Garamond', serif; font-style: italic; font-size: .8rem; color: #c9d3de; margin-top: 24px; }
+.gate-guest { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; margin-top: 4px; }
+.gate-btn-wrap { position: relative; margin-top: 18px; }
+.gate-btn-ring { position: absolute; inset: -6px; border: 1px solid rgba(241,235,221,.4); border-radius: 999px; pointer-events: none; }
+.gate-btn { background: #f1ebdd; color: #3c5674; border: 0; border-radius: 999px; padding: 12px 34px; font-family: 'Cinzel', serif; font-size: .7rem; letter-spacing: 3px; text-transform: uppercase; cursor: pointer; }
+.g-roses { position: absolute; bottom: 36px; width: 30%; max-width: 140px; z-index: 2; pointer-events: none; }
+.gr-l { left: -4%; } .gr-r { right: -4%; }
+.g-meadow { position: absolute; left: -4%; right: -4%; bottom: -6px; height: 20%; z-index: 2; pointer-events: none; }
+.g-meadow svg { width: 100%; height: 100%; display: block; }
 
 /* Foto lengkung */
 .arch { border-radius: 999px; overflow: hidden; border: 4px solid #fff; box-shadow: 0 6px 18px rgba(0,0,0,.2); background: #ddd; }
@@ -79,15 +94,15 @@ img { display: block; max-width: 100%; }
 /* Hero */
 .hero { min-height: 100vh; padding-top: 70px; }
 .hero-inner { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.corner { position: absolute; left: 0; right: 0; height: 130px; pointer-events: none; z-index: 1; }
-.corner-top { top: 0; } .corner-bottom { bottom: 0; }
-.corner-l, .corner-r { position: absolute; width: 100px; height: 130px; }
-.corner-l { left: 0; } .corner-r { right: 0; }
-.corner-top .corner-l, .corner-top .corner-r { top: 0; }
-.corner-bottom .corner-l, .corner-bottom .corner-r { bottom: 0; }
-.c-monstera { position: absolute; width: 80px; top: 0; left: 6px; }
-.c-flower { position: absolute; width: 46px; top: 60px; left: 6px; }
-.c-branch { position: absolute; width: 56px; top: 20px; left: 40px; opacity: .85; }
+.flora { position: absolute; left: 0; right: 0; pointer-events: none; z-index: 1; }
+.flora-top { top: 0; height: 190px; }
+.flora-bottom { bottom: 0; height: 190px; }
+.fl-willow { position: absolute; top: -14px; width: 120px; }
+.fl-wl { left: -22px; } .fl-wr { right: -22px; }
+.fl-roses { position: absolute; bottom: 24px; width: 92px; }
+.fl-rl { left: -10px; } .fl-rr { right: -10px; }
+.fl-meadow { position: absolute; left: -4%; right: -4%; bottom: -4px; height: 78px; }
+.fl-meadow svg { width: 100%; height: 100%; display: block; }
 .countdown { display: flex; gap: 8px; margin: 14px 0 8px; }
 .cd-box { background: var(--navy); color: #fff; border-radius: 12px; width: 66px; padding: 8px 0; display: flex; flex-direction: column; box-shadow: 0 4px 10px rgba(18,51,107,.3); }
 .cd-box b { font-size: 1.35rem; }
