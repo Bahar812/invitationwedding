@@ -19,7 +19,7 @@ export const invitation = {
     parents: 'Putra dari Bapak M. Sholeh & Ibu Masripah',
   },
   bride: {
-    nick: 'Tasya',
+    nick: 'Tasyah',
     name: 'Aprilliyah Tasyah Salsahbila, S.Kom',
     photo: P.selempang,
     zoom: 2.5,
@@ -86,19 +86,19 @@ export const invitation = {
     items: [
       {
         title: 'Dipertemukan di Forum Sidang',
-        text: 'Awalnya tidak ada yang menyangka, jodoh justru dipertemukan di forum formal. Fikri ditugaskan oleh PC PMII Pasuruan menjadi Presidium Sidang di Universitas Merdeka Pasuruan, datang dengan kemeja rapi, map sidang, dan palu sidang di tangan. Tasya hadir sebagai peserta. Baginya, Fikri hanyalah "Kak Presidium" yang tegas, sedikit kaku, tapi berwibawa. Selesai sidang, tak ada obrolan lebih.',
+        text: 'Awalnya tidak ada yang menyangka, jodoh justru dipertemukan di forum formal. Fikri ditugaskan oleh PC PMII Pasuruan menjadi Presidium Sidang di Universitas Merdeka Pasuruan, datang dengan kemeja rapi, map sidang, dan palu sidang di tangan. Tasyah hadir sebagai peserta. Baginya, Fikri hanyalah "Kak Presidium" yang tegas, sedikit kaku, tapi berwibawa. Selesai sidang, tak ada obrolan lebih.',
       },
       {
         title: 'Ajakan Mengenal Lebih Dalam',
-        text: 'Takdir ternyata tidak selesai di palu ketuk tiga kali. Jelang satu minggu setelah sidang, Fikri mengajak Tasya keluar. "Bisa keluar gak entah nonton kek atau apa? Sekadar ingin mengenal lebih dalam."',
+        text: 'Takdir ternyata tidak selesai di palu ketuk tiga kali. Jelang satu minggu setelah sidang, Fikri mengajak Tasyah keluar. "Bisa keluar gak entah nonton kek atau apa? Sekadar ingin mengenal lebih dalam."',
       },
       {
         title: 'Obrolan di Warung Kopi',
-        text: 'Dari yang awalnya canggung membahas AD/ART dan PMII, obrolan melebar ke keluarga, mimpi, dan cita-cita setelah berproses. Di warung kopi sederhana itu Tasya sadar, di balik tegasnya seorang presidium ada sosok yang sangat menghargai perempuan dan punya visi masa depan yang jelas. Sejak hari itu, mereka tak lagi bicara tentang persidangan, tapi tentang masa depan.',
+        text: 'Dari yang awalnya canggung membahas AD/ART dan PMII, obrolan melebar ke keluarga, mimpi, dan cita-cita setelah berproses. Di warung kopi sederhana itu Tasyah sadar, di balik tegasnya seorang presidium ada sosok yang sangat menghargai perempuan dan punya visi masa depan yang jelas. Sejak hari itu, mereka tak lagi bicara tentang persidangan, tapi tentang masa depan.',
       },
       {
         title: 'Niat yang Tulus',
-        text: 'Tanpa romansa berlebihan, Fikri datang secara pribadi ke rumah. Duduk sopan di hadapan orang tua Tasya, tanpa kata-kata puitis, ia hanya berkata, "Saya ingin menyempurnakan separuh agama bersama putri Ibu." Air mata haru pun tak terbendung.',
+        text: 'Tanpa romansa berlebihan, Fikri datang secara pribadi ke rumah. Duduk sopan di hadapan orang tua Tasyah, tanpa kata-kata puitis, ia hanya berkata, "Saya ingin menyempurnakan separuh agama bersama putri Ibu." Air mata haru pun tak terbendung.',
       },
       {
         title: 'SAH',

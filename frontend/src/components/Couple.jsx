@@ -26,8 +26,8 @@ export default function Couple() {
         <Reveal delay={0.1}><h2 className="script">Sepasang Kekasih</h2></Reveal>
         <Reveal delay={0.15}><p className="arabic">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p></Reveal>
         <Reveal delay={0.2}><p className="intro">{d.intro}</p></Reveal>
-        <Person p={d.groom} />
         <Person p={d.bride} />
+        <Person p={d.groom} />
       </div>
       <Deco src={IMG.fountain} from="zoom" enter={2.4} delay={0.55} className="fountain" />
       <Deco src={IMG.meadow} from="zoom" enter={2.4} delay={0.7} className="bottom-bleed" />
