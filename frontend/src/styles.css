@@ -24,7 +24,7 @@ img { display: block; max-width: 100%; }
     radial-gradient(ellipse at 15% 40%, rgba(240,200,180,.25), transparent 50%),
     var(--cream);
 }
-.navy { background: var(--navy); color: #fff; }
+.section.navy { background: var(--navy); color: #fff; }
 
 /* Tipografi */
 .script { font-family: 'Pinyon Script', cursive; font-weight: 400; color: var(--navy); }
@@ -53,34 +53,9 @@ img { display: block; max-width: 100%; }
 .btn.ghost { background: transparent; color: var(--navy); box-shadow: none; border: 1px solid var(--navy); margin-top: 14px; }
 .btn:disabled { opacity: .5; cursor: not-allowed; }
 
-/* Cover (gerbang pembuka) */
-.gate {
-  position: fixed; inset: 0; z-index: 50; max-width: 480px; margin: 0 auto; overflow: hidden; cursor: pointer;
-  background: radial-gradient(ellipse at 50% 45%, #24365a 0%, #16233d 55%, #0e1522 100%);
-  color: #f1ebdd; text-align: center;
-}
-.gate-frame { position: absolute; border: 1px solid rgba(241,235,221,.35); border-radius: 4px; pointer-events: none; z-index: 2; }
-.gate-frame.f1 { inset: 14px; }
-.gate-frame.f2 { inset: 20px; border-color: rgba(241,235,221,.18); border-radius: 2px; }
-.g-willow { position: absolute; top: -34px; width: 38%; max-width: 180px; z-index: 1; pointer-events: none; }
-.gw1 { left: -8%; } .gw2 { left: 22%; top: -60px; width: 32%; } .gw3 { right: 18%; top: -50px; width: 32%; } .gw4 { right: -8%; }
-.gate-content { position: relative; z-index: 3; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 48px 30px 150px; gap: 0; }
-.gate-eyebrow { font-family: 'Cinzel', serif; font-size: .62rem; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 14px; }
-.gate-arch { width: 58%; max-width: 235px; aspect-ratio: 262/347; border-radius: 999px; overflow: hidden; border: 1px solid rgba(241,235,221,.5); padding: 7px; }
-.gate-arch img { width: 100%; height: 100%; object-fit: cover; border-radius: 999px; }
-.gate-names { display: flex; flex-direction: column; align-items: center; margin-top: 16px; line-height: 1; }
-.gn { font-family: 'Italiana', serif; font-size: 2.5rem; text-transform: uppercase; letter-spacing: 1px; }
-.amp { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.7rem; color: #c9d3de; margin: 2px 0; }
-.gate-with { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: .85rem; color: #c9d3de; margin-top: 8px; opacity: .9; }
-.gate-to { font-family: 'EB Garamond', 'Cormorant Garamond', serif; font-style: italic; font-size: .8rem; color: #c9d3de; margin-top: 24px; }
-.gate-guest { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; margin-top: 4px; }
-.gate-btn-wrap { position: relative; margin-top: 18px; }
-.gate-btn-ring { position: absolute; inset: -6px; border: 1px solid rgba(241,235,221,.4); border-radius: 999px; pointer-events: none; }
-.gate-btn { background: #f1ebdd; color: #3c5674; border: 0; border-radius: 999px; padding: 12px 34px; font-family: 'Cinzel', serif; font-size: .7rem; letter-spacing: 3px; text-transform: uppercase; cursor: pointer; }
-.g-roses { position: absolute; bottom: 36px; width: 30%; max-width: 140px; z-index: 2; pointer-events: none; }
-.gr-l { left: -4%; } .gr-r { right: -4%; }
-.g-meadow { position: absolute; left: -4%; right: -4%; bottom: -6px; height: 20%; z-index: 2; pointer-events: none; }
-.g-meadow svg { width: 100%; height: 100%; display: block; }
+/* Cover (gerbang pembuka): isi kanvas 430x932 diatur di Cover.jsx */
+.gate { position: fixed; inset: 0; z-index: 50; max-width: 480px; margin: 0 auto; overflow: hidden; cursor: pointer; background: #0e1522; }
+.gate img { max-width: none; user-select: none; -webkit-user-drag: none; }
 
 /* Foto lengkung */
 .arch { border-radius: 999px; overflow: hidden; border: 4px solid #fff; box-shadow: 0 6px 18px rgba(0,0,0,.2); background: #ddd; }
@@ -95,14 +70,19 @@ img { display: block; max-width: 100%; }
 .hero { min-height: 100vh; padding-top: 70px; }
 .hero-inner { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .flora { position: absolute; left: 0; right: 0; pointer-events: none; z-index: 1; }
-.flora-top { top: 0; height: 190px; }
-.flora-bottom { bottom: 0; height: 190px; }
-.fl-willow { position: absolute; top: -14px; width: 120px; }
-.fl-wl { left: -22px; } .fl-wr { right: -22px; }
-.fl-roses { position: absolute; bottom: 24px; width: 92px; }
-.fl-rl { left: -10px; } .fl-rr { right: -10px; }
-.fl-meadow { position: absolute; left: -4%; right: -4%; bottom: -4px; height: 78px; }
-.fl-meadow svg { width: 100%; height: 100%; display: block; }
+.flora img { display: block; max-width: none; }
+.flora-top { top: 0; height: 230px; }
+.flora-bottom { bottom: 0; height: 200px; }
+.fl-willow { position: absolute; top: -14px; width: 150px; }
+.fl-willow img { width: 100%; height: auto; }
+.fl-wl { left: -34px; } .fl-wl img { transform: scaleX(-1); }
+.fl-wr { right: -30px; }
+.fl-roses { position: absolute; bottom: 18px; width: 120px; }
+.fl-roses img { width: 100%; height: auto; }
+.fl-rl { left: -28px; }
+.fl-rr { right: -28px; } .fl-rr img { transform: scaleX(-1); }
+.fl-meadow { position: absolute; left: -5%; width: 110%; bottom: -6px; }
+.fl-meadow img { width: 100%; height: auto; }
 .countdown { display: flex; gap: 8px; margin: 14px 0 8px; }
 .cd-box { background: var(--navy); color: #fff; border-radius: 12px; width: 66px; padding: 8px 0; display: flex; flex-direction: column; box-shadow: 0 4px 10px rgba(18,51,107,.3); }
 .cd-box b { font-size: 1.35rem; }
@@ -123,7 +103,7 @@ img { display: block; max-width: 100%; }
 .savedate { padding-top: 40px; }
 
 /* Event card */
-.events { padding-bottom: 150px; display: flex; flex-direction: column; gap: 24px; }
+.events { padding-bottom: 215px; display: flex; flex-direction: column; gap: 24px; }
 .card { background: rgba(255,255,255,.75); border-radius: 22px; padding: 26px 18px; box-shadow: 0 8px 22px rgba(0,0,0,.15); position: relative; z-index: 2; }
 .card .bold { font-weight: 700; margin: 8px 0; color: #555; }
 .card .it { font-style: italic; font-size: .82rem; margin-bottom: 14px; }
