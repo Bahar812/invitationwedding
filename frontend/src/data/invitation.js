@@ -29,8 +29,8 @@ export const invitation = {
   coverPhoto: P.punggung,
   closingPhoto: P.berdiri,
   // Waktu akad (zona WIB)
-  date: '2026-12-28T08:00:00+07:00',
-  dateText: 'Senin, 28 Desember 2026',
+  date: '2027-01-06T08:00:00+07:00',
+  dateText: 'Rabu, 6 Januari 2027',
   intro:
     'Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i serta kerabat sekalian untuk menghadiri acara pernikahan kami.',
   quote: {
@@ -40,19 +40,32 @@ export const invitation = {
   events: [
     {
       title: 'Akad Nikah',
-      date: 'Senin, 28 Desember 2026',
+      date: 'Rabu, 6 Januari 2027',
       time: 'Pukul : 08.00 WIB',
       place: 'KEDIAMAN MEMPELAI WANITA',
-      address: 'Pasuruan,\nJawa Timur',
-      map: 'https://maps.google.com/?q=Pasuruan',
+      address: 'Jl. Sidogiri Perum Sinari Blok B No. 326,
+Desa Sungiwetan, Kec. Pohjentrek,
+Kab. Pasuruan',
+      map: 'https://maps.google.com/?q=Jl+Sidogiri+Perum+Sinari+Blok+B+No+326+Sungiwetan+Pohjentrek+Pasuruan',
     },
     {
       title: 'Resepsi',
-      date: 'Senin, 28 Desember 2026',
+      date: 'Rabu, 6 Januari 2027',
       time: 'Pukul : 10.00 WIB – Selesai',
       place: 'KEDIAMAN MEMPELAI WANITA',
-      address: 'Pasuruan,\nJawa Timur',
-      map: 'https://maps.google.com/?q=Pasuruan',
+      address: 'Jl. Sidogiri Perum Sinari Blok B No. 326,
+Desa Sungiwetan, Kec. Pohjentrek,
+Kab. Pasuruan',
+      map: 'https://maps.google.com/?q=Jl+Sidogiri+Perum+Sinari+Blok+B+No+326+Sungiwetan+Pohjentrek+Pasuruan',
+    },
+    {
+      title: 'Unduh Mantu',
+      date: 'Kamis, 7 Januari 2027',
+      time: '',
+      place: 'KEDIAMAN MEMPELAI PRIA',
+      address: 'Dsn. Karanglo, Desa Sebani,
+Kec. Pandaan, Kab. Pasuruan',
+      map: 'https://maps.google.com/?q=Dsn+Karanglo+Desa+Sebani+Pandaan+Pasuruan',
     },
   ],
   gift: {

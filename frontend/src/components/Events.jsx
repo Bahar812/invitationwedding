@@ -27,7 +27,7 @@ export default function Events() {
           <Reveal key={e.title} type={i % 2 ? 'right' : 'left'} className="card event">
             <h2 className="script gold">{e.title}</h2>
             <p className="bold">{e.date}</p>
-            <p className="it">{e.time}</p>
+            {e.time && <p className="it">{e.time}</p>}
             <p className="place">Tempat : <b>{e.place}</b><br />{e.address.split('\n').map((l, k) => <span key={k}>{l}<br /></span>)}</p>
             <motion.a whileTap={{ scale: 0.95 }} className="btn" href={e.map} target="_blank" rel="noreferrer"><Pin /> Lihat Lokasi</motion.a>
           </Reveal>
