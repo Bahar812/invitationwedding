@@ -11,7 +11,7 @@ const P = {
 export const invitation = {
   groom: {
     nick: 'Fikri',
-    name: 'Noer Fikri Arrosyid',
+    name: 'Noer Fikri Arrosyid, S.AB',
     // Potret dipotong dari foto berdua (zoom + titik fokus)
     photo: P.duduk,
     zoom: 1.9,
@@ -21,7 +21,7 @@ export const invitation = {
   },
   bride: {
     nick: 'Tasya',
-    name: 'Aprillia Tasya Salsabilah',
+    name: 'Aprilliyah Tasyah Salsahbila, S.Kom',
     photo: P.selempang,
     zoom: 2.2,
     focus: '15% 50%',
@@ -66,8 +66,9 @@ export const invitation = {
   gift: {
     text: 'Doa restu Anda merupakan karunia yang sangat berarti bagi kami, dan jika memberi adalah ungkapan tanda kasih, Anda dapat memberi kado secara cashless.',
     accounts: [
-      { bank: 'BCA', number: '1234567890', name: 'Noer Fikri Arrosyid' },
-      { bank: 'BRI', number: '0987654321', name: 'Aprillia Tasya Salsabilah' },
+      { bank: 'BCA', number: '0891750446', name: 'Aprilia Tasya Salsahbilla' },
+      { bank: 'BRI', number: '0065 0104 4547 539', name: 'Aprilia Tasya Salsahbilla' },
+      { bank: 'DANA', number: '082335129191', name: 'Aprilliyah Tasyah Salsahbila' },
     ],
   },
   video: 'dQw4w9WgXcQ', // ID video YouTube (ganti dengan video prewedding)
