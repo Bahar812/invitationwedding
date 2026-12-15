@@ -2,7 +2,9 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import Cover from './components/Cover.jsx';
 import Hero from './components/Hero.jsx';
+import Quotes from './components/Quotes.jsx';
 import Couple from './components/Couple.jsx';
+import Countdown from './components/Countdown.jsx';
 import Events from './components/Events.jsx';
 import Gift from './components/Gift.jsx';
 import Gallery from './components/Gallery.jsx';
@@ -44,7 +46,9 @@ function Invitation() {
       {opened && (
         <main>
           <Hero />
+          <Quotes />
           <Couple />
+          <Countdown />
           <Events />
           <Gallery />
           <Story />

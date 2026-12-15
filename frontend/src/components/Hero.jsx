@@ -1,64 +1,30 @@
-import { useEffect, useRef, useState } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArchPhoto, CornerFlora } from './Decor.jsx';
+import { Deco, IMG, OvalPhoto } from './Flora.jsx';
 import Reveal from './Reveal.jsx';
 import { invitation as d } from '../data/invitation.js';
 
-function useCountdown(target) {
-  const calc = () => {
-    const diff = Math.max(0, new Date(target) - Date.now());
-    return {
-      Hari: Math.floor(diff / 86400000),
-      Jam: Math.floor(diff / 3600000) % 24,
-      Menit: Math.floor(diff / 60000) % 60,
-      Detik: Math.floor(diff / 1000) % 60,
-    };
-  };
-  const [t, setT] = useState(calc);
-  useEffect(() => {
-    const id = setInterval(() => setT(calc()), 1000);
-    return () => clearInterval(id);
-  }, [target]);
-  return t;
-}
-
-const saveDateUrl = () => {
-  const s = new Date(d.date);
-  const f = (x) => x.toISOString().replace(/[-:]|\.\d{3}/g, '');
-  const e = new Date(s.getTime() + 4 * 3600000);
-  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
-    `Pernikahan ${d.groom.nick} & ${d.bride.nick}`
-  )}&dates=${f(s)}/${f(e)}`;
-};
-
 export default function Hero() {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
-  const y = useTransform(scrollYProgress, [0, 1], [0, 80]);
-  const t = useCountdown(d.date);
-
   return (
-    <section ref={ref} className="hero section paper">
-      <CornerFlora position="top" />
-      <motion.div style={{ opacity, y }} className="hero-inner">
-        <Reveal type="down"><p className="cinzel">THE WEDDING OF</p></Reveal>
-        <ArchPhoto src={d.coverPhoto} alt="Mempelai" />
-        <Reveal type="zoom" delay={0.2}><h1 className="script big">{d.groom.nick} &amp; {d.bride.nick}</h1></Reveal>
-        <Reveal delay={0.3}><p className="small">Kami berharap Anda menjadi bagian dari hari istimewa kami.</p></Reveal>
-        <div className="countdown">
-          {Object.entries(t).map(([k, v], i) => (
-            <Reveal key={k} type="up" delay={0.1 * i} className="cd-box">
-              <b>{v}</b>
-              <span>{k}</span>
-            </Reveal>
-          ))}
-        </div>
-        <Reveal delay={0.2}><p className="date-text">{d.dateText}</p></Reveal>
-        <Reveal delay={0.3}>
-          <a className="btn" href={saveDateUrl()} target="_blank" rel="noreferrer">Save The Date</a>
+    <section className="section bg-paper hero">
+      <Deco src={IMG.willow} from="right" swing={5} flip style={{ left: -25, top: -15, width: 150 }} />
+      <Deco src={IMG.willow} from="left" swing={5} dur={5.6} delay={0.3} style={{ right: -10, top: -10, width: 140 }} />
+
+      <div className="content">
+        <Reveal type="down"><p className="eyebrow cream wide">The Wedding Of</p></Reveal>
+        <OvalPhoto src={d.coverPhoto} alt="Mempelai" className="hero-photo">
+          <Deco src={IMG.roses} from="right" delay={0.3} style={{ left: -48, bottom: -8, width: 82 }} />
+          <Deco src={IMG.roses} from="left" delay={0.3} flip style={{ right: -48, bottom: -8, width: 82 }} />
+        </OvalPhoto>
+        <Reveal delay={0.3} className="names">
+          <span>{d.groom.nick}</span>
+          <i>&amp;</i>
+          <span>{d.bride.nick}</span>
         </Reveal>
-      </motion.div>
+        <Reveal delay={0.5}><p className="date-line">{d.dateText}</p></Reveal>
+      </div>
+
+      <Deco src={IMG.meadow} from="zoom" enter={2.4} delay={0.5} className="bottom-bleed" />
+      <Deco src={IMG.roses} from="right" delay={0.4} style={{ left: -45, bottom: 0, width: 150 }} />
+      <Deco src={IMG.roses} from="left" delay={0.4} flip style={{ right: -45, bottom: 0, width: 150 }} />
     </section>
   );
 }
