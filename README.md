@@ -16,7 +16,7 @@ Tanpa `ADMIN_PASSWORD`, password default adalah `admin123` — **wajib diganti**
 ## Admin panel
 - Akses hanya lewat URL: `/admin` (tidak ada tombol di undangan).
 - **Tamu**: tambah manual atau upload Excel `.xlsx` / `.csv` (nama di kolom A, satu per baris).
-  Tiap tamu otomatis punya link unik `/?to=<slug>`; bisa salin link, kirim lewat WhatsApp, ubah nama, hapus, dan unduh CSV.
+  Tiap tamu otomatis punya link unik `/?to=<slug>`; bisa salin link, kirim lewat WhatsApp, ubah nama, hapus, dan unduh Excel (.xlsx) berisi nama + link undangan + status hadir.
   Mengubah nama tidak mengubah link.
 - **Ucapan**: lihat/hapus ucapan dan konfirmasi hadir.
 - **Pengaturan**: ubah nama, foto (upload), tanggal, acara, rekening, love story, musik, dll. Tersimpan di `backend/data/invitation.json` dan menimpa nilai default di `frontend/src/data/invitation.js`.

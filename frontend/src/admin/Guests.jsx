@@ -76,13 +76,17 @@ export default function Guests() {
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
   };
 
-  const exportCsv = () => {
-    const esc = (s) => `"${String(s).replace(/"/g, '""')}"`;
-    const csv = '﻿Nama,Link,Kehadiran\n' + list.map((g) => [g.name, linkOf(g), g.attendance || ''].map(esc).join(',')).join('\n');
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
-    a.download = 'daftar-tamu.csv';
-    a.click();
+  const exportXlsx = async () => {
+    const status = (g) => (g.attendance === 'hadir' ? 'Hadir' : g.attendance === 'tidak' ? 'Tidak hadir' : 'Belum konfirmasi');
+    const schema = [
+      { column: 'No', type: Number, width: 6, value: (r) => r.no },
+      { column: 'Nama Undangan', type: String, width: 38, value: (r) => r.name },
+      { column: 'Link Undangan', type: String, width: 60, value: (r) => r.link },
+      { column: 'Kehadiran', type: String, width: 18, value: (r) => r.status },
+    ];
+    const rows = list.map((g, i) => ({ no: i + 1, name: g.name, link: linkOf(g), status: status(g) }));
+    const { default: writeXlsxFile } = await import('write-excel-file');
+    await writeXlsxFile(rows, { schema, fileName: 'daftar-tamu-undangan.xlsx', headerStyle: { fontWeight: 'bold', backgroundColor: '#dfe6f3' } });
   };
 
   const shown = useMemo(() => list.filter((g) => g.name.toLowerCase().includes(q.toLowerCase())), [list, q]);
@@ -116,7 +120,7 @@ export default function Guests() {
         <div className="ad-row between">
           <h3>Daftar Tamu</h3>
           <div className="ad-row">
-            <button className="ad-btn ghost sm" onClick={exportCsv} disabled={!list.length}>Unduh CSV</button>
+            <button className="ad-btn sm" onClick={exportXlsx} disabled={!list.length}>⬇ Unduh Excel</button>
             <button className="ad-btn danger sm" onClick={removeAll} disabled={!list.length}>Hapus semua</button>
           </div>
         </div>

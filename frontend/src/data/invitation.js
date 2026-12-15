@@ -71,7 +71,6 @@ export const invitation = {
       { bank: 'DANA', number: '082335129191', name: 'Aprilliyah Tasyah Salsahbila' },
     ],
   },
-  video: 'dQw4w9WgXcQ', // ID video YouTube (ganti dengan video prewedding)
   gallery: [P.toga, P.duduk, P.selempang, P.punggung, P.berdiri],
   story: {
     title: 'Love Story',
