@@ -1,16 +1,20 @@
 import { useEffect, useState } from 'react';
 import { api } from './api.js';
+import Confirm from './Confirm.jsx';
 
 export default function WishesAdmin() {
   const [list, setList] = useState([]);
+  const [warn, setWarn] = useState(null);
   const load = () => api('/admin/wishes').then((j) => setList(j.data));
   useEffect(() => { load(); }, []);
 
-  const remove = async (w) => {
-    if (!confirm('Hapus ucapan ini?')) return;
-    await api(`/admin/wishes/${w.id}`, { method: 'DELETE' });
-    load();
-  };
+  const remove = (w) =>
+    setWarn({
+      title: 'Hapus ucapan ini?',
+      text: `Ucapan dari "${w.name}" akan dihapus permanen dan tidak bisa dikembalikan.`,
+      label: 'Ya, hapus',
+      run: async () => { await api(`/admin/wishes/${w.id}`, { method: 'DELETE' }); load(); },
+    });
 
   return (
     <div className="ad-card">
@@ -28,6 +32,7 @@ export default function WishesAdmin() {
         ))}
         {!list.length && <p className="ad-hint">Belum ada ucapan.</p>}
       </div>
+      <Confirm key={warn ? warn.title : 'none'} warn={warn} onClose={() => setWarn(null)} />
     </div>
   );
 }

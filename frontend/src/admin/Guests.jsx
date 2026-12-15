@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import readXlsxFile from 'read-excel-file';
 import { api } from './api.js';
+import Confirm from './Confirm.jsx';
 import { invitation } from '../data/invitation.js';
 
 const linkOf = (g) => `${window.location.origin}/?to=${g.slug}`;
@@ -19,7 +20,7 @@ const statusText = (g) => (g.attendance === 'hadir' ? 'Hadir' : g.attendance ===
 async function namesFromFile(file) {
   let rows;
   if (/\.csv$|\.txt$/i.test(file.name)) {
-    rows = (await file.text()).split(/\r?\n/).map((l) => l.split(/[,;\t]/));
+    rows = (await file.text()).replace(/^﻿/, '').split(/\r?\n/).map((l) => l.split(/[,;\t]/));
   } else {
     rows = await readXlsxFile(file); // sheet pertama
   }
@@ -39,6 +40,7 @@ export default function Guests() {
   const [copied, setCopied] = useState(null);
   const [sort, setSort] = useState('none'); // none | asc | desc
   const [edit, setEdit] = useState(null);
+  const [warn, setWarn] = useState(null);
   const [waTpl, setWaTpl] = useState(DEFAULT_WA);
   const [tplDraft, setTplDraft] = useState(DEFAULT_WA);
   const [tplMsg, setTplMsg] = useState('');
@@ -78,11 +80,13 @@ export default function Guests() {
     }
   };
 
-  const remove = async (g) => {
-    if (!confirm(`Hapus tamu "${g.name}"? Link-nya tidak akan berlaku lagi.`)) return;
-    await api(`/admin/guests/${g.id}`, { method: 'DELETE' });
-    load();
-  };
+  const remove = (g) =>
+    setWarn({
+      title: 'Hapus tamu ini?',
+      text: `"${g.name}" akan dihapus dan link undangannya tidak akan berlaku lagi. Tindakan ini tidak bisa dibatalkan.`,
+      label: 'Ya, hapus',
+      run: async () => { try { await api(`/admin/guests/${g.id}`, { method: 'DELETE' }); load(); } catch (e) { setMsg(e.message); } },
+    });
   const saveEdit = async (e) => {
     e.preventDefault();
     if (!edit.name.trim()) return;
@@ -104,11 +108,14 @@ export default function Guests() {
     }
     setTimeout(() => setTplMsg(''), 2500);
   };
-  const removeAll = async () => {
-    if (!confirm('Hapus SEMUA tamu? Semua link akan tidak berlaku.')) return;
-    await api('/admin/guests', { method: 'DELETE' });
-    load();
-  };
+  const removeAll = () =>
+    setWarn({
+      title: `Hapus SEMUA tamu (${list.length})?`,
+      text: 'Seluruh daftar tamu dan semua link undangan akan dihapus permanen. Pastikan Anda sudah mengunduh Excel sebagai cadangan. Tindakan ini tidak bisa dibatalkan.',
+      label: 'Hapus semua',
+      needType: 'HAPUS',
+      run: async () => { try { await api('/admin/guests', { method: 'DELETE' }); load(); } catch (e) { setMsg(e.message); } },
+    });
 
   const copy = (g) => {
     navigator.clipboard?.writeText(linkOf(g));
@@ -213,6 +220,8 @@ export default function Guests() {
           {!shown.length && <p className="ad-hint">{list.length ? 'Tidak ada tamu yang cocok.' : 'Belum ada tamu.'}</p>}
         </div>
       </div>
+
+      <Confirm key={warn ? warn.title : 'none'} warn={warn} onClose={() => setWarn(null)} />
 
       {edit && (
         <div className="ad-modal" onMouseDown={(e) => e.target === e.currentTarget && setEdit(null)}>
