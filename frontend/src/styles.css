@@ -62,11 +62,11 @@ img { display: block; max-width: 100%; }
 .oval-img img { width: 100%; height: 100%; object-fit: cover; max-width: none; }
 
 /* Hero */
-.hero { min-height: 750px; padding-top: 158px; padding-bottom: 170px; }
+.hero { min-height: 750px; padding-top: 150px; padding-bottom: 180px; }
 .hero .eyebrow { margin-bottom: 22px; }
-.hero-photo { width: 131px; height: 219px; margin-bottom: 30px; }
-.hero-photo .oval-img { inset: 0; border-radius: 105px; }
-.hero-photo::before { content: ''; position: absolute; inset: -5px; border: 1px solid #D9CFB8; border-radius: 113px; z-index: 1; pointer-events: none; }
+.hero-photo { width: 212px; height: 330px; margin-bottom: 30px; }
+.hero-photo .oval-img { inset: 0; border-radius: 106px; }
+.hero-photo::before { content: ''; position: absolute; inset: -7px; border: 1px solid #D9CFB8; border-radius: 113px; z-index: 1; pointer-events: none; }
 .hero-photo .dc { z-index: 3; }
 .names { display: flex; flex-direction: column; align-items: center; margin-top: 10px; }
 .names span { font-family: 'Italiana', serif; font-size: 40px; line-height: 1.2; text-transform: uppercase; color: var(--cream); }

@@ -10,9 +10,9 @@ export default function Hero() {
 
       <div className="content">
         <Reveal type="down"><p className="eyebrow cream wide">The Wedding Of</p></Reveal>
-        <OvalPhoto src={d.coverPhoto} alt="Mempelai" className="hero-photo">
-          <Deco src={IMG.roses} from="right" delay={0.3} style={{ left: -48, bottom: -8, width: 82 }} />
-          <Deco src={IMG.roses} from="left" delay={0.3} flip style={{ right: -48, bottom: -8, width: 82 }} />
+        <OvalPhoto src={d.coverPhoto} alt="Mempelai" zoom={1.35} focus="50% 62%" className="hero-photo">
+          <Deco src={IMG.roses} from="right" delay={0.3} style={{ left: -62, bottom: -10, width: 116 }} />
+          <Deco src={IMG.roses} from="left" delay={0.3} flip style={{ right: -62, bottom: -10, width: 116 }} />
         </OvalPhoto>
         <Reveal delay={0.3} className="names">
           <span>{d.groom.nick}</span>
