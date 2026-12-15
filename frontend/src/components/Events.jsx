@@ -8,7 +8,7 @@ const stamp = (dt) => dt.toISOString().replace(/[-:]|\.\d{3}/g, '');
 // Waktu kalender dari field `start` (ISO, atau tanggal saja = sepanjang hari); `end` opsional (default +2 jam)
 function calendar(e) {
   if (!e.start) return null;
-  const loc = [e.place, ...String(e.address || '').split('\n')].filter(Boolean).join(', ');
+  const loc = [e.place, ...String(e.address || '').split('\n')].map((l) => l.replace(/,\s*$/, '')).filter(Boolean).join(', ');
   let a, b;
   if (/^\d{4}-\d{2}-\d{2}$/.test(e.start)) {
     const next = new Date(`${e.start}T00:00:00Z`);
@@ -36,7 +36,7 @@ function EventCard({ e, i }) {
       <div className="ev-inner">
         <h3 className="ev-title">{e.title}</h3>
         <p className="ev-date">{e.date}{e.time ? ` · ${e.time.replace(/^Pukul\s*:\s*/, '')}` : ''}</p>
-        <p className="ev-place"><b>{e.place}</b><br />{String(e.address || '').split('\n').join(', ')}</p>
+        <p className="ev-place"><b>{e.place}</b><br />{String(e.address || '').split('\n').map((l) => l.replace(/,\s*$/, '')).join(', ')}</p>
         <div className="ev-actions">
           <a className="pill" href={e.map} target="_blank" rel="noreferrer">Buka Peta</a>
           {cal && (
