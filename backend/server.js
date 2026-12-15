@@ -106,27 +106,36 @@ app.post('/api/wishes', async (req, res) => {
 });
 
 /* ---------- admin ---------- */
+// Nomor WA ke format internasional tanpa tanda (08xx -> 628xx)
+const cleanPhone = (v) => {
+  let d = String(v ?? '').replace(/\D/g, '');
+  if (!d) return '';
+  if (d.startsWith('0')) d = '62' + d.slice(1);
+  else if (d.startsWith('8')) d = '62' + d;
+  return d.slice(0, 16);
+};
 const admin = express.Router();
 admin.use(auth);
 
 admin.get('/guests', async (_req, res) => res.json({ data: await read('guests.json', []) }));
 
-// Tambah satu atau banyak tamu (hasil import Excel): { names: [...] }
+// Tambah satu atau banyak tamu (hasil import Excel): { names: [ "Nama" | { name, phone } ] }
 admin.post('/guests', async (req, res) => {
-  const names = (Array.isArray(req.body?.names) ? req.body.names : [])
-    .map((n) => String(n ?? '').trim().slice(0, 80))
-    .filter(Boolean)
+  const items = (Array.isArray(req.body?.names) ? req.body.names : [])
+    .map((n) => (typeof n === 'object' && n ? { name: n.name, phone: n.phone } : { name: n }))
+    .map((n) => ({ name: String(n.name ?? '').trim().slice(0, 80), phone: cleanPhone(n.phone) }))
+    .filter((n) => n.name)
     .slice(0, 5000);
-  if (!names.length) return res.status(400).json({ error: 'Tidak ada nama.' });
+  if (!items.length) return res.status(400).json({ error: 'Tidak ada nama.' });
   const list = await read('guests.json', []);
   const used = new Set(list.map((g) => g.slug));
   const existing = new Set(list.map((g) => g.name.toLowerCase()));
   const added = [];
   let skipped = 0;
-  for (const name of names) {
+  for (const { name, phone } of items) {
     if (existing.has(name.toLowerCase())) { skipped++; continue; }
     existing.add(name.toLowerCase());
-    const g = { id: crypto.randomUUID(), name, slug: newSlug(name, used), attendance: null, createdAt: new Date().toISOString() };
+    const g = { id: crypto.randomUUID(), name, phone, note: '', slug: newSlug(name, used), attendance: null, createdAt: new Date().toISOString() };
     list.push(g);
     added.push(g);
   }
@@ -134,12 +143,15 @@ admin.post('/guests', async (req, res) => {
   res.status(201).json({ added: added.length, skipped, data: list });
 });
 
+// Ubah detail tamu: { name, phone, note }. Slug tetap agar link yang sudah dibagikan tidak rusak
 admin.put('/guests/:id', async (req, res) => {
   const list = await read('guests.json', []);
   const g = list.find((x) => x.id === req.params.id);
   const name = String(req.body?.name ?? '').trim().slice(0, 80);
   if (!g || !name) return res.status(400).json({ error: 'Data tidak valid.' });
-  g.name = name; // slug tetap agar link yang sudah dibagikan tidak rusak
+  g.name = name;
+  if (req.body?.phone !== undefined) g.phone = cleanPhone(req.body.phone);
+  if (req.body?.note !== undefined) g.note = String(req.body.note ?? '').trim().slice(0, 300);
   await write('guests.json', list);
   res.json({ data: g });
 });
@@ -162,6 +174,15 @@ admin.get('/wishes', async (_req, res) => {
 admin.delete('/wishes/:id', async (req, res) => {
   await write('wishes.json', (await read('wishes.json', [])).filter((w) => w.id !== req.params.id));
   res.json({ ok: true });
+});
+
+// Pengaturan admin (mis. pesan awal WhatsApp)
+admin.get('/settings', async (_req, res) => res.json({ data: await read('settings.json', {}) }));
+admin.put('/settings', async (req, res) => {
+  const waTemplate = String(req.body?.waTemplate ?? '').slice(0, 2000);
+  const cur = await read('settings.json', {});
+  await write('settings.json', { ...cur, waTemplate });
+  res.json({ data: { ...cur, waTemplate } });
 });
 
 admin.put('/invitation', async (req, res) => {
