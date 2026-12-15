@@ -4,7 +4,7 @@ import Cover from './components/Cover.jsx';
 import Hero from './components/Hero.jsx';
 import Couple from './components/Couple.jsx';
 import Events from './components/Events.jsx';
-import Live from './components/Live.jsx';
+import Gift from './components/Gift.jsx';
 import Gallery from './components/Gallery.jsx';
 import Story from './components/Story.jsx';
 import Wishes from './components/Wishes.jsx';
@@ -46,9 +46,9 @@ function Invitation() {
           <Hero />
           <Couple />
           <Events />
-          <Live />
           <Gallery />
           <Story />
+          <Gift />
           <Wishes guest={guest} slug={slug} />
           <Closing />
         </main>

@@ -17,7 +17,6 @@ export const invitation = {
     zoom: 1.9,
     focus: '70% 42%',
     parents: 'Putra dari Bapak M. Sholeh & Ibu Masripah',
-    instagram: 'https://instagram.com/',
   },
   bride: {
     nick: 'Tasya',
@@ -26,7 +25,6 @@ export const invitation = {
     zoom: 2.2,
     focus: '15% 50%',
     parents: 'Putri dari Bapak (Alm) Sahroni & Ibu Suryani',
-    instagram: 'https://instagram.com/',
   },
   coverPhoto: P.punggung,
   closingPhoto: P.berdiri,
@@ -57,12 +55,6 @@ export const invitation = {
       map: 'https://maps.google.com/?q=Pasuruan',
     },
   ],
-  live: {
-    text: 'Kami mengundang Bapak/Ibu/Saudara/i untuk menyaksikan pernikahan kami secara virtual yang disiarkan langsung melalui media sosial di bawah ini',
-    time: 'Pukul : 08.00 WIB',
-    label: '@Fikri',
-    url: 'https://instagram.com/',
-  },
   gift: {
     text: 'Doa restu Anda merupakan karunia yang sangat berarti bagi kami, dan jika memberi adalah ungkapan tanda kasih, Anda dapat memberi kado secara cashless.',
     accounts: [

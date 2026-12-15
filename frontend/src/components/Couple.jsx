@@ -1,21 +1,13 @@
-import { motion } from 'framer-motion';
 import { Branch, ArchPhoto, Float } from './Decor.jsx';
 import Reveal from './Reveal.jsx';
 import { invitation as d } from '../data/invitation.js';
-
-const Insta = () => (
-  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="#fff" /></svg>
-);
 
 function Person({ p, flip }) {
   return (
     <div className="person">
       <ArchPhoto src={p.photo} alt={p.name} flora={false} zoom={p.zoom} focus={p.focus} />
-      <Reveal type={flip ? 'right' : 'left'}><h2 className="script mid">{p.name}</h2></Reveal>
+      <Reveal type={flip ? 'right' : 'left'}><h2 className="person-name">{p.name}</h2></Reveal>
       <Reveal delay={0.15}><p className="small">{p.parents}</p></Reveal>
-      <Reveal type="zoom" delay={0.25}>
-        <motion.a className="ig" href={p.instagram} target="_blank" rel="noreferrer" whileHover={{ scale: 1.15 }} aria-label="Instagram"><Insta /></motion.a>
-      </Reveal>
     </div>
   );
 }

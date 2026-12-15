@@ -114,13 +114,19 @@ img { display: block; max-width: 100%; }
 .card .it { font-style: italic; font-size: .82rem; margin-bottom: 14px; }
 .card .place { font-size: .8rem; line-height: 1.7; margin-bottom: 16px; }
 
-/* Live */
-.live { padding-bottom: 70px; }
-.live .gift-title { margin-top: 56px; }
-.live .btn { margin-top: 10px; }
+/* Nama mempelai (font polos agar jelas dibaca) */
+.person-name { font-family: 'Roboto Slab', serif; font-weight: 600; font-size: 1.35rem; line-height: 1.35; color: var(--navy); margin-top: 6px; }
+
+/* Amplop digital */
+.gift { padding-bottom: 70px; }
+.gift-list { display: flex; flex-direction: column; gap: 14px; margin-top: 18px; }
+.acc-card { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); border-radius: 16px; padding: 18px 14px; display: flex; flex-direction: column; gap: 4px; align-items: center; }
+.acc-card .bank { font-family: 'Cinzel', serif; font-size: 1.1rem; letter-spacing: 2px; color: #f4d676; }
+.acc-card .num { font-size: 1.35rem; font-weight: 700; letter-spacing: 1.5px; }
+.acc-card small { font-size: .8rem; opacity: .9; margin-bottom: 6px; }
 .leaf-bg { position: absolute; width: 120px; opacity: .12; z-index: 0; }
 .lb-1 { top: 20px; right: -20px; } .lb-2 { bottom: 120px; left: -20px; }
-.live > *:not(.leaf-bg), .wishes > *:not(.leaf-bg) { position: relative; z-index: 1; }
+.gift > *:not(.leaf-bg), .wishes > *:not(.leaf-bg) { position: relative; z-index: 1; }
 
 /* Gallery */
 .gallery { padding-top: 100px; }
