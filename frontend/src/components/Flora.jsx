@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 
 const D = '/decor';
@@ -57,8 +58,55 @@ export function Deco({ src, style, from = 'fade', swing = 0, dur = 5, delay = 0,
   );
 }
 
-// Foto lonjong dengan bingkai tipis; zoom/focus untuk memotong dari foto berdua
-export function OvalPhoto({ src, alt = '', zoom = 1, focus = '50% 50%', className = '', children }) {
+// Posisi foto di dalam bingkai: fit = { zoom (>=1), x, y } dengan x/y = titik foto (dalam %) yang berada di tengah bingkai.
+// Dipakai bersama oleh undangan dan editor di admin, jadi preview = hasil akhir.
+export function layout(fit, r, fa) {
+  const z = Math.min(6, Math.max(1, Number(fit?.zoom) || 1));
+  let W = 1;
+  let H = 1;
+  if (r > fa) W = r / fa; else H = fa / r; // 'cover': sisi pendek memenuhi bingkai
+  W *= z;
+  H *= z;
+  const clamp = (v, w) => Math.min(Math.max(v, 0.5 / w), 1 - 0.5 / w); // foto tidak boleh meninggalkan celah kosong
+  const x = clamp((fit?.x ?? 50) / 100, W);
+  const y = clamp((fit?.y ?? 50) / 100, H);
+  return { x, y, W, H, left: 0.5 - x * W, top: 0.5 - y * H };
+}
+
+export function FitImg({ src, alt = '', fit, aspect, style, onRatio, ...rest }) {
+  const ref = useRef(null);
+  const [m, setM] = useState(null); // { r, fa }
+  const measure = () => {
+    const el = ref.current;
+    if (!el || !el.naturalWidth) return;
+    const p = el.parentElement;
+    const fa = aspect || (p && p.clientHeight ? p.clientWidth / p.clientHeight : 0);
+    if (!fa) return;
+    const r = el.naturalWidth / el.naturalHeight;
+    setM({ r, fa });
+    onRatio?.(r);
+  };
+  useEffect(() => { measure(); }, [src, aspect]); // eslint-disable-line react-hooks/exhaustive-deps
+  const L = m ? layout(fit, m.r, m.fa) : null;
+  return (
+    <img
+      ref={ref}
+      src={src}
+      alt={alt}
+      draggable={false}
+      onLoad={measure}
+      style={
+        L
+          ? { position: 'absolute', maxWidth: 'none', objectFit: 'fill', left: `${L.left * 100}%`, top: `${L.top * 100}%`, width: `${L.W * 100}%`, height: `${L.H * 100}%`, ...style }
+          : { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', ...style }
+      }
+      {...rest}
+    />
+  );
+}
+
+// Foto lonjong dengan bingkai tipis; fit mengatur posisi/zoom foto di dalam bingkai
+export function OvalPhoto({ src, alt = '', fit, className = '', children }) {
   return (
     <motion.div
       className={`oval ${className}`}
@@ -68,7 +116,7 @@ export function OvalPhoto({ src, alt = '', zoom = 1, focus = '50% 50%', classNam
       transition={{ duration: 1.2, ease }}
     >
       <div className="oval-img">
-        <img src={src} alt={alt} loading="lazy" style={{ transform: `scale(${zoom})`, transformOrigin: focus }} />
+        <FitImg src={src} alt={alt} fit={fit} loading="lazy" />
       </div>
       {children}
     </motion.div>

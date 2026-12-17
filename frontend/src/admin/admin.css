@@ -56,3 +56,17 @@ legend { padding: 0 6px; font-weight: 700; font-size: .8rem; color: #12336b; }
 .ad-modal-card.warn h3 { color: #c0392b; }
 .ad-modal-card.warn .ad-field { text-align: left; }
 .ad-btn.danger.solid { background: #c0392b; color: #fff; border-color: #c0392b; }
+
+.ad-framed { display: flex; align-items: center; gap: 12px; padding: 8px; border: 1px dashed #99a; border-radius: 10px; background: #f6f8fc; cursor: pointer; text-align: left; font: inherit; align-self: flex-start; }
+.ad-framed:hover { border-color: #12336b; background: #eef3fb; }
+.ad-framed-oval { position: relative; display: block; overflow: hidden; background: #cfc6b4; flex: none; box-shadow: 0 0 0 2px #fff, 0 0 0 3px #b9c3d6; }
+.ad-framed-hint { font-size: .78rem; color: #12336b; font-weight: 600; }
+.ad-modal-card.crop { max-width: 440px; align-items: stretch; }
+.crop-area { position: relative; margin: 0 auto; overflow: hidden; background: #1c2536; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+.crop-stage { position: relative; cursor: grab; touch-action: none; user-select: none; }
+.crop-stage:active { cursor: grabbing; }
+.crop-ghost { position: absolute; inset: 0; }
+.crop-clip { position: absolute; inset: 0; overflow: hidden; }
+.crop-ring { position: absolute; inset: 0; box-shadow: 0 0 0 2px #fff, 0 0 0 9999px rgba(10,15,30,.0); pointer-events: none; }
+.crop-zoom { display: flex; align-items: center; gap: 10px; }
+.crop-zoom input[type=range] { flex: 1; }

@@ -10,7 +10,7 @@ export default function Closing() {
       <div className="content">
         <Reveal><h2 className="script paper-c">Terima Kasih</h2></Reveal>
         <Reveal delay={0.1}><p className="closing-text">{d.closing}</p></Reveal>
-        <OvalPhoto src={d.closingPhoto} alt="Mempelai" className="closing-photo" />
+        <OvalPhoto src={d.closingPhoto} alt="Mempelai" fit={d.closingFit} className="closing-photo" />
         <Reveal delay={0.2}>
           <p className="wass">Wassalamu’alaikum Wr. Wb.</p>
           <p className="happy">Kami yang berbahagia,</p>

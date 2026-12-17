@@ -5,7 +5,7 @@ import { invitation as d } from '../data/invitation.js';
 function Person({ p }) {
   return (
     <div className="person">
-      <OvalPhoto src={p.photo} alt={p.name} zoom={p.zoom} focus={p.focus} className="couple-photo">
+      <OvalPhoto src={p.photo} alt={p.name} fit={p.fit} className="couple-photo">
         <img className="badge" src={IMG.ovalBadge} alt="" />
         <img className="rose-l" src={IMG.roses} alt="" />
         <img className="rose-r" src={IMG.roses} alt="" />
