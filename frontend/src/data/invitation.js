@@ -1,33 +1,35 @@
 // Semua konten undangan diatur dari file ini. Ganti sesuai kebutuhan.
 // Foto ada di frontend/public/photos
 const P = {
-  toga: '/photos/toga.png',
-  duduk: '/photos/duduk.png',
-  selempang: '/photos/selempang.png',
-  punggung: '/photos/punggung.png',
-  berdiri: '/photos/berdiri.png',
+  duduk: '/photos/foto-1.webp', // mempelai pria duduk, wanita berdiri
+  berdiri: '/photos/foto-2.webp', // pria berdiri, wanita duduk
+  bergandeng: '/photos/foto-3.webp', // berdiri bergandengan
+  lesehan: '/photos/foto-4.webp', // pria lesehan, wanita bersandar
+  bersimpuh: '/photos/foto-5.webp', // berdampingan bersimpuh
+  pmii: '/photos/foto-6.webp', // jas PMII
+  pria: '/photos/mempelai-pria.webp',
+  wanita: '/photos/mempelai-wanita.webp',
 };
 
 export const invitation = {
   groom: {
     nick: 'Fikri',
     name: 'Noer Fikri Arrosyid, S.AB',
-    // Potret dipotong dari foto berdua (zoom + titik fokus)
-    photo: P.duduk,
-    zoom: 1.9,
-    focus: '70% 42%',
+    photo: P.pria,
+    zoom: 1,
+    focus: '50% 50%',
     parents: 'Putra dari Bapak M. Sholeh & Ibu Masripah',
   },
   bride: {
     nick: 'Tasyah',
     name: 'Aprilliyah Tasyah Salsahbila, S.Kom',
-    photo: P.selempang,
-    zoom: 2.5,
-    focus: '15% 50%',
+    photo: P.wanita,
+    zoom: 1,
+    focus: '50% 50%',
     parents: 'Putri dari Bapak (Alm) Sahroni & Ibu Suryani',
   },
-  coverPhoto: P.punggung,
-  closingPhoto: P.berdiri,
+  coverPhoto: P.bergandeng,
+  closingPhoto: P.bersimpuh,
   // Waktu akad (zona WIB)
   date: '2027-01-06T08:00:00+07:00',
   dateText: 'Rabu, 6 Januari 2027',
@@ -78,11 +80,11 @@ export const invitation = {
       { bank: 'DANA', number: '082335129191', name: 'Aprilliyah Tasyah Salsahbila' },
     ],
   },
-  gallery: [P.toga, P.duduk, P.selempang, P.punggung, P.berdiri],
+  gallery: [P.berdiri, P.duduk, P.lesehan, P.bergandeng, P.bersimpuh, P.pmii],
   story: {
     title: 'Love Story',
     subtitle: 'Dari Sidang Sampai Sah',
-    photo: P.toga,
+    photo: P.pmii,
     items: [
       {
         title: 'Dipertemukan di Forum Sidang',

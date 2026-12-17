@@ -129,7 +129,6 @@ img { display: block; max-width: 100%; }
 .story-photo { width: 160px; height: 240px; margin-bottom: 46px; }
 .story-photo .oval-img { inset: 0; border-radius: 80px; }
 .story-photo::before { content: ''; position: absolute; inset: -7px; border: 1px solid #D9CFB8; border-radius: 87px; z-index: 1; pointer-events: none; }
-.story-photo .oval-img img { object-position: 50% 30%; }
 .story-photo .dc { z-index: 3; }
 .st-list { display: flex; flex-direction: column; gap: 30px; }
 .st-card { position: relative; }
@@ -145,7 +144,8 @@ img { display: block; max-width: 100%; }
 .g-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 30px; }
 .g-item img { width: 100%; height: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 4px; cursor: pointer; }
 .g-featured { grid-column: 1 / -1; }
-.g-featured img { aspect-ratio: 4 / 5; max-height: 420px; object-position: 50% 35%; }
+.g-featured img { aspect-ratio: 3 / 4; }
+.g-item:last-child:nth-child(even) { grid-column: 1 / -1; }
 .modal { position: fixed; inset: 0; background: rgba(0,0,0,.85); z-index: 100; display: flex; align-items: center; justify-content: center; padding: 20px; }
 .lightbox { max-height: 90vh; border-radius: 6px; }
 
